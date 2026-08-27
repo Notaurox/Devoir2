@@ -21,20 +21,33 @@ import {
 
 const conversionTypes = {
   length: {
-    label: "Longueur",
+    label: "Pieds / mètres",
     icon: "↔",
     color: "#146c63",
     softColor: "#d9f0ec",
+    apiCategory: "length",
     units: [
       { code: "ft", label: "Pieds", symbol: "pi" },
       { code: "m", label: "Mètres", symbol: "m" },
     ],
   },
+  distance: {
+    label: "Kilomètres / miles",
+    icon: "⌁",
+    color: "#4466a6",
+    softColor: "#e8eef9",
+    apiCategory: "length",
+    units: [
+      { code: "km", label: "Kilomètres", symbol: "km" },
+      { code: "mi", label: "Miles", symbol: "mi" },
+    ],
+  },
   volume: {
-    label: "Volume",
+    label: "Litres / gallons",
     icon: "◒",
     color: "#d3642f",
     softColor: "#fff0e7",
+    apiCategory: "volume",
     units: [
       { code: "l", label: "Litres", symbol: "L" },
       { code: "gal", label: "Gallons US", symbol: "gal US" },
@@ -127,7 +140,7 @@ export default function App() {
       const response = await fetch("/api/convert", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ category, from, to, value: Number(value) }),
+        body: JSON.stringify({ category: currentType.apiCategory, from, to, value: Number(value) }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "La conversion a échoué.");

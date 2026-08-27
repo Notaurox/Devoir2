@@ -3,6 +3,7 @@
 Application web avec un frontend React/Material UI et une API Node.js/Express. Elle permet de convertir :
 
 - les pieds en mètres (et inversement) ;
+- les kilomètres en miles (et inversement) ;
 - les litres en gallons américains (et inversement).
 
 ## Structure

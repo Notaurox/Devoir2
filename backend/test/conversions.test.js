@@ -11,6 +11,16 @@ test("convertit les litres en gallons américains", () => {
   assert.ok(Math.abs(result - 2.641720524) < 1e-10);
 });
 
+test("convertit les kilomètres en miles", () => {
+  const result = convertUnit({ category: "length", from: "km", to: "mi", value: 10 });
+  assert.ok(Math.abs(result - 6.213711922) < 1e-10);
+});
+
+test("convertit les miles en kilomètres", () => {
+  const result = convertUnit({ category: "length", from: "mi", to: "km", value: 1 });
+  assert.ok(Math.abs(result - 1.609344) < 1e-6);
+});
+
 test("refuse les valeurs non numériques", () => {
   assert.throws(
     () => convertUnit({ category: "length", from: "ft", to: "m", value: "abc" }),
